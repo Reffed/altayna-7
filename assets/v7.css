@@ -7,7 +7,7 @@ html.day .mode-btn .ic { transform: rotate(180deg); }
 .altai-time b { color: #E9C46A; font-weight: 600; }
 
 .clouds { position: absolute; inset: 0 0 40% 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1s; overflow: hidden; }
-.clouds i { position: absolute; width: 340px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(18px); animation: cloud 70s linear infinite; }
+.clouds i { position: absolute; width: 340px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(18px); will-change: transform; animation: cloud 70s linear infinite; }
 .clouds i:nth-child(1) { top: 14%; animation-delay: -10s; }
 .clouds i:nth-child(2) { top: 30%; width: 240px; height: 60px; opacity: .7; animation-duration: 95s; animation-delay: -50s; }
 .clouds i:nth-child(3) { top: 8%; width: 420px; height: 110px; opacity: .55; animation-duration: 120s; animation-delay: -80s; }
