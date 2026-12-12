@@ -74,7 +74,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); }
 
 /* hero */
 .hero { min-height: clamp(680px, 100svh, 960px); }
-.hero .bg { background: url(../img/photo/night-range.webp) center 70% / cover; filter: saturate(1.1); }
+.hero .bg { background: url(../img/photo/chuya-road.webp) center 70% / cover; filter: saturate(1.1); }
 .hero .bg::after { background: linear-gradient(180deg, rgba(8,12,34,.92) 0%, rgba(8,12,34,.55) 38%, rgba(8,12,34,.25) 62%, rgba(11,16,40,1) 100%); }
 #stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .aurora { position: absolute; z-index: 1; left: -10%; right: -10%; top: 4%; height: 50%; pointer-events: none;
@@ -100,7 +100,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); }
 .story .stone img { filter: drop-shadow(0 0 50px rgba(233,196,106,.18)) drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
 
 .panorama { position: relative; min-height: clamp(420px, 70vh, 640px); display: grid; place-items: center; text-align: center; overflow: hidden; }
-.panorama .pbg { position: absolute; inset: 0; background: url(../img/photo/kucherla-sunset.webp) center / cover; }
+.panorama .pbg { position: absolute; inset: 0; background: url(../img/photo/three-lakes.webp) center / cover; }
 .panorama .pbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--page) 0%, rgba(11,16,40,.3) 26%, rgba(11,16,40,.42) 74%, var(--page) 100%); }
 .panorama blockquote { position: relative; margin: 0; padding: 0 24px; max-width: 900px; font-family: var(--head); font-style: italic; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.25; color: #FFF6DA; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
 .panorama cite { display: block; margin-top: 18px; font: 600 .8rem var(--body); letter-spacing: .2em; text-transform: uppercase; color: #E9C46A; font-style: normal; }

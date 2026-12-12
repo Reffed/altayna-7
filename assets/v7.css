@@ -14,7 +14,7 @@ html.day .mode-btn .ic { transform: rotate(180deg); }
 @keyframes cloud { from { transform: translateX(-450px); } to { transform: translateX(calc(100vw + 450px)); } }
 
 /* день */
-html.day .hero .bg { background-image: url(../img/photo/belukha-akkem.webp); background-position: center 40%; filter: saturate(1.05); }
+html.day .hero .bg { background-image: url(../img/photo/glacier-river.webp); background-position: center 40%; filter: saturate(1.05); }
 html.day .hero .bg::after { background: linear-gradient(180deg, rgba(18,44,84,.62) 0%, rgba(18,44,84,.28) 40%, rgba(18,44,84,.2) 66%, var(--page) 100%); }
 html.day #stars, html.day .aurora { opacity: 0; }
 #stars, .aurora { transition: opacity 1s; }
@@ -28,7 +28,7 @@ html.day .hero .content { text-shadow: 0 2px 16px rgba(10,30,60,.55); }
 html.day .hero .front svg path:first-child { fill: #DDE6F2; opacity: .45; }
 html.day .mist i { opacity: .7; }
 html.day .wish-hint { color: rgba(255,255,255,.85); }
-html.day .panorama .pbg { background-image: url(../img/photo/kucherla.webp); }
+html.day .panorama .pbg { background-image: url(../img/photo/three-lakes.webp); }
 html.day .berries .fireflies i { background: #F2B53A; }
 @media (max-width: 560px) { html.day .moon { width: 58px; height: 58px; top: 11%; right: 7%; } html.day .hero .bg::after { background: linear-gradient(180deg, rgba(18,44,84,.7) 0%, rgba(18,44,84,.45) 45%, rgba(18,44,84,.3) 70%, var(--page) 100%); } .clouds i { width: 200px; height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .clouds i { animation: none; } }

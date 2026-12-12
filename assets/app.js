@@ -64,8 +64,8 @@ function layout() {
     <a class="logo" href="index.html">${home ? '<img src="img/logo-white.png" alt="Алтайна">' : '<img class="lg-w" src="img/logo-white.png" alt="Алтайна"><img class="lg-b" src="img/logo-blue.png" alt="Алтайна">'}</a>
     <nav class="nav" id="nav">${nav.map(([k, t, h]) => `<a href="${h}" class="${k === page ? 'active' : ''}">${t}</a>`).join('')}</nav>
     <div class="icons">
-      <a class="pill" href="account.html" aria-label="Личный кабинет">👤 <span class="lbl">${user() ? esc(user().name.split(' ')[0]) : 'Войти'}</span></a>
-      <a class="pill" href="cart.html" aria-label="Корзина">🧺 <span class="lbl">Корзина</span><span class="count" id="cartCount">0</span></a>
+      <a class="pill" href="account.html" aria-label="Личный кабинет"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg> <span class="lbl">${user() ? esc(user().name.split(' ')[0]) : 'Войти'}</span></a>
+      <a class="pill" href="cart.html" aria-label="Корзина"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg> <span class="lbl">Корзина</span><span class="count" id="cartCount">0</span></a>
     </div>
     <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div></div></header>`);
@@ -75,7 +75,7 @@ function layout() {
     <div><h4>Магазин</h4>${LINES.map(l => `<a href="catalog.html?line=${l.id}">${l.short}</a>`).join('')}</div>
     <div><h4>Журнал</h4><a href="journal.html">Все статьи</a><a href="index.html#map">Карта Алтая</a><a href="article.html?id=tour">Как поехать самому</a></div>
     <div><h4>Контакты</h4><a href="mailto:info@алтайна.рф">info@алтайна.рф</a><a href="tel:+79831743434">+7 983 174-34-34</a><p style="font-size:.85rem;margin-top:8px">Алтайский край, Первомайский район, с. Фирсово</p></div>
-  </div><div class="bottom">© 2026 Алтайна · демо-концепт сайта${typeof PHOTOS !== 'undefined' ? `<details class="credits"><summary>Фото Алтая — Wikimedia Commons</summary>${Object.values(PHOTOS).map(p => `<a href="${p.url}" target="_blank" rel="noopener">${p.ru} — ${esc(p.author)}, ${p.license}</a>`).join('')}</details>` : ''}</div></div></footer><div class="toast" id="toast"></div>`);
+  </div><div class="bottom">© 2026 Алтайна · демо-концепт сайта${typeof PHOTOS !== 'undefined' ? `<span class="credits"> · Фото Алтая — Алтайна</span>` : ''}</div></div></footer><div class="toast" id="toast"></div>`);
   cart.save(cart.items());
   const fixTop = () => { const h = document.querySelector('.header.float'); if (h) h.style.top = '0px'; };
   fixTop(); addEventListener('resize', fixTop);
@@ -91,7 +91,7 @@ function card(p) {
       <div class="row"><span class="price">${rub(p.price)}</span><button class="add" aria-label="В корзину" onclick="addToCart('${p.id}')">+</button></div>
     </div></article>`;
 }
-const COVER_PHOTO = { tour: 'teletskoe-shore', kalina: 'maralnik-river', katun: 'katun-storm', chuysky: 'night-range', belukha: 'belukha-akkem' };
+const COVER_PHOTO = { tour: 'multa-lake', kalina: 'aktash-autumn', katun: 'river-rapid', chuysky: 'chuya-road', belukha: 'glacier-river' };
 function coverOf(p, uid) { const f = typeof PHOTOS !== 'undefined' && COVER_PHOTO[p.id]; return f ? `<img src="img/photo/${f}.webp" alt="${PHOTOS[f].ru}" loading="lazy">` : cover(p.cover, uid); }
 function postCard(p, i = 0) {
   return `<a class="post" href="article.html?id=${p.id}"><div class="cover">${coverOf(p, 'c' + i)}</div>
@@ -322,7 +322,7 @@ function drawMap() {
   const pick = id => {
     const p = PLACES.find(x => x.id === id), post = POSTS.find(x => x.id === p.post);
     box.querySelectorAll('.pin').forEach(g => g.classList.toggle('on', g.dataset.id === id));
-    const PH = { srostki: 'maralnik-river', chemal: 'katun-storm', teletskoe: 'teletskoe-dawn', chuya: 'night-range', belukha: 'belukha-akkem' };
+    const PH = { srostki: 'aktash-autumn', chemal: 'river-rapid', teletskoe: 'multa-pines', chuya: 'chuya-road', belukha: 'glacier-river' };
     const ph = typeof PHOTOS !== 'undefined' && PH[id];
     card.innerHTML = `${ph ? `<img class="place-photo" src="img/photo/${ph}.webp" alt="${PHOTOS[ph].ru}">` : ''}<div class="eyebrow">${p.kind === 'home' ? 'Здесь рождается Алтайна' : 'Место на карте'}</div><h3 style="font-size:2rem">${p.name}</h3><p>${p.text}</p>
       ${post ? `<a class="btn small blue" href="article.html?id=${post.id}">Читать: ${esc(post.title)}</a>` : '<a class="btn small" href="catalog.html">Смотреть средства</a>'}`;

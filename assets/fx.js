@@ -51,8 +51,9 @@
     hero.querySelector('.front')?.insertAdjacentHTML('beforebegin', '<div class="mist" aria-hidden="true"><i></i><i></i></div>');
     if (still) return;
     // 3. Загадай желание
-    hero.querySelector('.actions')?.insertAdjacentHTML('afterend', '<p class="wish-hint">✦ Нажмите на небо — загадайте желание</p>');
-    hero.addEventListener('click', e => {
+    const wishOn = !document.body.hasAttribute('data-nowish'); // в сказочных 8–9 вместо желания свои фишки
+    if (wishOn) hero.querySelector('.actions')?.insertAdjacentHTML('afterend', '<p class="wish-hint">✦ Нажмите на небо — загадайте желание</p>');
+    if (wishOn) hero.addEventListener('click', e => {
       if (e.target.closest('a, button, .header')) return;
       wish(e.clientX, e.clientY);
       if (!localStorage.getItem('alt_wish')) {
